@@ -1,16 +1,36 @@
 [project]
 name = "osms-mold-master-data"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Build, quality-check and export brand mold master data (Bottoming Mold Master Data Standard v3)."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "dotenv>=0.9.9",
-    "duckdb>=1.5.2",
-    "ipykernel>=7.2.0",
     "numpy>=2.4.4",
     "openpyxl>=3.1.5",
     "pandas>=3.0.2",
-    "pywin32>=311",
-    "xlwings>=0.35.3",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0",
 ]
+
+[project.optional-dependencies]
+# Excel COM automation: only needed for `mold-data export` (Windows + Excel).
+export = ["pywin32>=311; sys_platform == 'win32'"]
+
+[project.scripts]
+mold-data = "osms_mold.cli:main"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.2.0",
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/osms_mold"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

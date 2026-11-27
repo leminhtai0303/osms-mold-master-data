@@ -1,0 +1,4 @@
+# Brand profile: Saucony. Keeps the original (un-suffixed) output file names.
+name: Saucony
+output_suffix: ""
+family_prefixes: [SA, MRS, CHS, BA, HO, HY]

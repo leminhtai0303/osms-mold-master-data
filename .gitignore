@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+wheels/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments / secrets
+.venv/
+.env
+
+# Generated data (source workbooks and outputs stay local)
+data/*
+!data/.gitkeep
+
+# Editor / tool local state
+.claude/settings.local.json
+~$*

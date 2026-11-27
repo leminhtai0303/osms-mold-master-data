@@ -194,7 +194,7 @@ a temporary "vendorName" display field is added (same rule as v4).
 1.7 Legacy → v3 mapping (applied by data_processing.ipynb)
 ------------------------------------------------------------
 
-Implemented in notebooks/mold_v3_mapping.py — shared by all notebooks.
+Implemented in src/osms_mold/standard.py — shared by build, dq and export.
 
 Component codes (Standard §8):
 

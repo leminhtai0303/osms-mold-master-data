@@ -1,0 +1,11 @@
+# Brand profile: Merrell. Outputs are suffixed (mold_data_merrell.json).
+name: Merrell
+family_prefixes: [SA, MRS, CHS, BA, HO, HY]
+# Optional overrides (defaults shown in osms_mold/config.py):
+# output_suffix: "_merrell"
+# brand_match: Merrell          # value looked up in the "/"-separated brand column
+# sources:
+#   mold_list_file: "WWW Bottom Mold list- All brands - 2026 (2).xlsx"
+#   mold_list_sheet: "All Brands -done"
+# sizing: {standard_min: 3.0, standard_max: 13.0}
+# location_aliases: {"Viet Nam": "Vietnam"}
