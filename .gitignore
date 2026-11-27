@@ -17,5 +17,5 @@ data/*
 !data/.gitkeep
 
 # Editor / tool local state
-.claude/settings.local.json
+.claude/
 ~$*
