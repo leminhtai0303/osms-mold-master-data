@@ -18,6 +18,14 @@ from .dq import SUPPORTED_SCHEMAS
 from .standard import short_mold_id
 
 
+_UNSAFE_FILENAME_CHARS = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
+
+
+def safe_filename(name: str) -> str:
+    """Make a family code usable as a Windows file name (e.g. 'A/B' -> 'A_B')."""
+    return _UNSAFE_FILENAME_CHARS.sub("_", str(name)).strip(" .") or "_"
+
+
 @dataclass(frozen=True)
 class TemplateLayout:
     """Hard-coded coordinates of MoldFamily_(Template).xlsx."""
@@ -412,7 +420,7 @@ def export_all_families(json_path, template_path, output_dir, max_families=None,
         for i, (family_code, fam) in enumerate(families.items(), start=1):
             if max_families is not None and i > max_families:
                 break
-            out_path = out_dir / f"{family_code}.xlsx"
+            out_path = out_dir / f"{safe_filename(family_code)}.xlsx"
             if skip_existing and out_path.exists():
                 skipped.append(str(out_path))
                 progress(f"[{i}/{total}] SKIP {family_code}   ", end="\r", flush=True)
